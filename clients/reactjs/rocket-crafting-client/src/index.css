@@ -1,5 +1,5 @@
 body {
-  background: #333;
+  background: #8f8f8f;
   color: white;
   font-family: monospace;
 }
@@ -39,7 +39,7 @@ button {
 
 .myForms {
   font-family: monospace;
-  border: solid 1px rgb(210, 186, 29);
+  border: solid 1px rgb(196, 196, 196);
   padding: 10px 10px 10px 10px;
   margin: 5px 1px 5px 1px;
 }

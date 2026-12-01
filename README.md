@@ -1,8 +1,11 @@
 # rocket-crafting-server-py
+
 ## Alias RCS-Py-Sock
 
 ### Communication: webSockets
-### Database:      MongoDB
+
+### Database: MongoDB
+
 ### Programming Languages: Python, JavaScript
 
 ## Install:
@@ -20,22 +23,22 @@ If you have any error log like `missing module`, just install it.
 
 ## Documentation for websock RCS-Py-Sock
 
-## - Web app part
+## - Web app client part
 
 Same shema also used in visual-ts game engine && Rest api RCS variant(Node.js).
 Used online free service https://cloud.mongodb.com and MongoDB Compass windows desktop help tool.
 
-
 ### - Route : `register`
 
 Client request:
+
 ```js
 var data = {
-    action: "REGISTER",
-    userRegData: {
-        password: byId('password').value,
-        email: byId('email').value
-    }
+  action: "REGISTER",
+  userRegData: {
+    password: byId("password").value,
+    email: byId("email").value,
+  },
 };
 socket.send(JSON.stringify(data));
 ```
@@ -54,6 +57,7 @@ msgFromCLient.data.userRegData.email & password;
 After "USER_REGISTRED" Server send validation code to the user email and sock emit data ->
 
 Client request:
+
 ```js
 var data = {
   action: "CONFIRMATION",
@@ -66,15 +70,71 @@ socket.send(JSON.stringify(data));
 ```
 
 Confirmation code response:
+
 ```js
   {"message": "Confirmation done.", "rocketStatus": "USER_CONFIRMED"}
 ```
 
 ### - Python app part [wip]
 
+Run server:
+
+```bash
+backend> python .\server.py
+```
+
+Setup database and mail service [i use mail trap because free plan also i use mongod cloud with free service]
+in config file :
+
+Config `backend\config.py`:
+
+```python
+
+###################################
+# RocketCraftingServer Config file
+###################################
+import json
+
+
+def getDBAddress():
+    dbAddress = "mongodb+srv://zlatnaspirala:*****@cluster0.kft9q9e.mongodb.net/test?authSource=admin&readPreference=primary&ssl=true"
+    return dbAddress
+
+
+def getDBAddressAlias():
+    dbAddress = "mongodb+srv://zlatnaspirala:*****@cluster0.kft9q9e.mongodb.net/test?authSource=admin&readPreference=primary&ssl=true"
+    return dbAddress
+
+
+def getServerName():
+    return "localhost"
+
+
+def port():
+    return 8000
+
+
+emailService = {
+    "port": 587,
+    "smtp_server": "live.smtp.mailtrap.io",
+    "login": "api",
+    "password": "*******************",
+    "sender_email": "GamePlay@maximumroulette.com",
+    "receiver_email": "zlatnaspirala@gmail.com"
+}
+```
+
+mongodb.com services have extra networking protection [ip white list].
+Even if you commit passwrd you are still 100% protected.
+
+```json
+Dont allow *.*.*.* all!
+```
+
 ## Why to use RCS-PYSOCK
 
 ### GPTCHAT source
+
 Why Websockets?
 
 Websockets are a valuable technology for web development because they enable real-time, full-duplex communication between a client (such as a web browser) and a server. Here are several reasons why websockets are useful:
@@ -94,7 +154,6 @@ Support for Complex Applications: Websockets support complex use cases where imm
 Cross-Domain Communication: Websockets can facilitate cross-domain communication securely, as they adhere to the same-origin policy by default. This allows for integration with APIs and services hosted on different domains.
 
 Overall, websockets provide a powerful mechanism for building modern, interactive web applications that require real-time updates and responsive user experiences. They are well-suited for applications where immediate data synchronization and minimal latency are priorities.
-
 
 Why MongoDB?
 
@@ -117,4 +176,3 @@ Cloud-Native: MongoDB Atlas, the official fully managed cloud database service f
 Use Cases: MongoDB is suitable for a wide range of use cases, including content management, real-time analytics, mobile applications (offline sync), IoT (Internet of Things), catalog and product data management, user profiles, and more. Its flexibility, scalability, and performance characteristics make it versatile for both operational and analytical workloads.
 
 In summary, MongoDB's flexibility, scalability, performance, document-oriented storage, rich query capabilities, community support, cloud-native features, and broad range of use cases make it a popular choice for modern application development.
-

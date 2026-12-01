@@ -68,14 +68,14 @@ socket.addEventListener('close', function(event) {
   console.log("ON CLOSE:" + event);
 });
 
-socket.addEventListener('message', function(event) {
-  console.log("ON MESSAGE:" + event.data);
-  return false;
-});
+// socket.addEventListener('message', function(event) {
+//   console.log("ON MESSAGE:" + event.data);
+//   return false;
+// });
 
 socket.onmessage = function(event) {
   event.preventDefault()
-  console.log("ON MESSAGE2:" + event.data);
+  console.log("ROCKET:" + event.data);
   var item = document.createElement('p')
   item.value += event.data;
   byId('logs').value += "\n" + event.data;

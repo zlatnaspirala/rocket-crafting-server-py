@@ -148,7 +148,7 @@ def fastLogin(documentToInsert, collection):
                     "rocketStatus": "USER_LOGGED",
                     "flag": userData}
         else:
-            return "NO_LOGIN"
+            return {"rocketStatus": "NO_LOGIN", "message": "You logged."}
     except Exception as e:
         print("An exception occurred ::", e)
         return False
@@ -163,7 +163,7 @@ def logout(documentToInsert, collection):
             "online": True})
         if testPass != None:
             print("token access -> ", testPass['token'])
-            print("<FASTLOGIN PASSED>")
+            print("<LOGINOUT PASSED>")
             user = collection.update_one({"email": documentToInsert["email"], "token": testPass['token']},
                                          {"$set": {'online': False}})
             print("USER LOGOUT ", user)

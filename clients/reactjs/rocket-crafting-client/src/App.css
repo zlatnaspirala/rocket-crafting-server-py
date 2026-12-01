@@ -1,16 +1,24 @@
 .App {
   text-align: center;
+  height: 93vh;
+  overflow: auto;
 }
 
 .App-header {
-  background-color: #333;
-  /* height: 98vh; */
   display: block;
   flex-direction: column;
-  /* align-items: center; */
   justify-content: center;
   font-size: calc(12px + 1vmin);
   color: white;
+}
+
+.footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  font-size: large;
+  height: 45px;
+  align-content: center;
 }
 
 .noselect {
@@ -22,7 +30,6 @@
 }
 
 /* Scroll bars */
-/* width */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -52,7 +59,6 @@
 }
 
 .gradient-background {
-  /* width: 100%; */
   height: 100%;
   position: relative;
   overflow: hidden;
@@ -94,15 +100,15 @@
 /* Only the color will change, not the width */
 @keyframes colorchange {
   0% {
-    -webkit-text-stroke: 1px rgb(255, 255, 255);
+    -webkit-text-stroke: 1px rgb(0, 247, 255);
   }
 
   50% {
-    -webkit-text-stroke: 1px rgb(117, 117, 117);
+    -webkit-text-stroke: 1px rgb(0, 179, 255);
   }
 
   100% {
-    -webkit-text-stroke: 1px rgb(255, 255, 255);
+    -webkit-text-stroke: 1px rgb(0, 247, 255);
   }
 }
 
@@ -113,7 +119,7 @@
   font-weight: 700;
   position: relative;
   letter-spacing: -0.050em;
-  -webkit-text-stroke: 1px #ffdada;
+  -webkit-text-stroke: 1px #008cff;
 
   background: -webkit-gradient(left top, left bottom,
       color-stop(0%, rgba(128, 128, 128, 1)),
@@ -125,13 +131,13 @@
 
   background-clip: text;
   -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  /* -webkit-text-fill-color: transparent; */
 
   &:after {
     color: red;
     content: attr(data-text);
     position: absolute;
-    -webkit-text-stroke: 0.150em #d9a3ff;
+    -webkit-text-stroke: 0.150em #078bff;
     left: 0;
     z-index: -2;
     font-size: 1em;

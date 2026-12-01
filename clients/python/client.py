@@ -5,7 +5,7 @@ async def wsrun(uri):
     async with websockets.connect(uri) as websocket:
         await websocket.send('hey')
         # while websocket.recv():
-        print(await websocket.recv()) # Starts receive things, not only once
+        print(await websocket.recv())
 
 asyncio.get_event_loop().run_until_complete(wsrun('ws://localhost:8000'))
 

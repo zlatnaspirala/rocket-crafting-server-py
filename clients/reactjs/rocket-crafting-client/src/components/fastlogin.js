@@ -31,7 +31,7 @@ export class RocketLoginFast extends React.Component {
 
   render() {
     return (
-      <div className="myForms">
+      <div className="myForms gradient-background">
         <h3>FAST-LOGIN FORM</h3>
         <input onChange={(e) => this.non(e)} ref={this.refEmailFLogin} type="email" />
         <input onChange={(e) => this.non(e)} ref={this.refTokenFLogin} type="password" />

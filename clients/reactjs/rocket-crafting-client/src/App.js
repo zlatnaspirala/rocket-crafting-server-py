@@ -60,14 +60,14 @@ class App extends React.Component {
 
   render() {
     return (
-      <div className="App textStroke">
+      <div className="App">
         <div id="msgBox" className="msg-box animate1" onClick={notify.copy()}></div>
         <RocketSmallMenu hideForms={this.hideForms}
           showForms={this.showForms} ></RocketSmallMenu>
         <header className="App-header">
           {this.state.showForms === false ?
             <>
-              <div className="textStroke" style={{width: "350px"}}>
+              <div className="animate1" >
                 RocketCraftingServer Web Client examples<br />
                 <img style={{width: "90px"}} src="./assets/logo5.png" alt="logo" />
                 <br />
@@ -94,6 +94,9 @@ class App extends React.Component {
             </div>
           }
         </header>
+        <footer className="footer">
+          maximumroulette.com 2024
+        </footer>
       </div>
     )
   }

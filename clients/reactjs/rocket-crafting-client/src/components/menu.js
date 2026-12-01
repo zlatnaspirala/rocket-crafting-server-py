@@ -72,7 +72,7 @@ export class RocketSmallMenu extends React.Component {
     return (
       <div style={{display: "flex", flexDirection: "column",  width: "150px"}}>
         <button style={{width: "100%", height: "fit-content"}} onClick={this.showMenu} className=''>
-          <div data-text="Menu" className="textStroke">Menu</div>
+          <div data-text="Menu" className="">Menu</div>
         </button>
       </div>)
   }

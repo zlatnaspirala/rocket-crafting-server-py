@@ -51,11 +51,11 @@ async def handleClientRequest(data, websocket):
         rcsUsers = rcs.RocketCraftingServer("users")
         result = rcs.fastLogin(o["userLoginData"], rcsUsers)
         print("USER_LOGGED ", result)
-        if result == "USER_LOGGED":
-            response = {
-                "message": "You logged.",
-                "rocketStatus": "USER_LOGGED"}
-            await rocket_send(websocket, json.dumps(response))
+        if result["rocketStatus"] == "USER_LOGGED":
+            # response = {
+            #     "message": "You logged.",
+            #     "rocketStatus": "USER_LOGGED"}
+            await rocket_send(websocket, json.dumps(result))
         elif result == "NO_LOGIN":
             response = {
                 "message": "Login error",
@@ -63,7 +63,7 @@ async def handleClientRequest(data, websocket):
             await rocket_send(websocket, json.dumps(response))
     elif str(o["action"]) == "LOGOUT":
         rcsUsers = rcs.RocketCraftingServer("users")
-        result = rcs.logout(o["userLoginData"], rcsUsers)
+        result = rcs.logout(o["userData"], rcsUsers)
         await rocket_send(websocket, json.dumps(result))
     else:
         print("unhandled request...")
